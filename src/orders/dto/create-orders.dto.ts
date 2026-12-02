@@ -1,46 +1,45 @@
 import { Type } from "class-transformer";
-import {
-    ArrayMinSize,
-    IsArray,
-    IsEnum,
-    IsNotEmpty,
-    IsOptional,
-    IsUUID,
-    MaxLength,
-    ValidateNested,
-} from "class-validator";
-import { OrderStatus } from '../../config/enum.js';
-import { OrderItemInputDto } from "../../order_items/dto/order-item.dto.js";
+import { ArrayMinSize, IsArray, IsNotEmpty, IsNumber, IsOptional, IsString, IsUUID, MaxLength, Min, ValidateNested } from "class-validator";
+import { CreateOrderItemDto } from "../../order_items/dto/order-item.dto.js";
 
-// orderNumber, status awal (pending), dan totalAmount diatur oleh service
-export class CreateOrderDto {
-    @IsNotEmpty({ message: "ID pelanggan tidak boleh kosong" })
-    @IsUUID("all", { message: "ID pelanggan harus berupa UUID" })
-    readonly customerId: string;
+export class CreateOrdersDto {
+    @IsNotEmpty({ message: "Customer ID harus diisi" })
+    @IsUUID("4", { message: "Customer ID harus berupa UUID" })
+    readonly customer_id: string;
 
-    @IsArray({ message: "Item pesanan harus berupa array" })
-    @ArrayMinSize(1, { message: "Pesanan minimal berisi 1 buku" })
-    @ValidateNested({ each: true })
-    @Type(() => OrderItemInputDto)
-    readonly items: OrderItemInputDto[];
+    @IsNotEmpty({ message: "Nomor order harus diisi" })
+    @IsString({ message: "Nomor order harus berupa teks" })
+    @MaxLength(50, { message: "Nomor order maksimal 50 karakter" })
+    readonly order_number: string;
 
-    // Snapshot alamat pengiriman (bisa disalin dari customer_addresses saat checkout)
-    @IsNotEmpty({ message: "Nama penerima tidak boleh kosong" })
-    @MaxLength(150, { message: "Nama penerima maksimal 150 karakter" })
+    @IsOptional()
+    @IsString({ message: "Status harus berupa teks" })
+    @MaxLength(30, { message: "Status maksimal 30 karakter" })
+    readonly status?: string;
+
+    @IsOptional()
+    @IsNumber({ maxDecimalPlaces: 2 }, { message: "Total harus berupa angka (maks 2 desimal)" })
+    @Min(0, { message: "Total tidak boleh negatif" })
+    readonly total_amount?: number;
+
+    @IsNotEmpty() @IsString() @MaxLength(100)
     readonly shippingRecipientName: string;
 
-    @IsNotEmpty({ message: "Nomor telepon penerima tidak boleh kosong" })
-    @MaxLength(20, { message: "Nomor telepon penerima maksimal 20 karakter" })
+    @IsNotEmpty() @IsString() @MaxLength(20)
     readonly shippingPhone: string;
 
-    @IsNotEmpty({ message: "Alamat pengiriman tidak boleh kosong" })
+    @IsNotEmpty() @IsString()
     readonly shippingAddress: string;
 
-    @IsNotEmpty({ message: "Kota tidak boleh kosong" })
-    @MaxLength(100, { message: "Kota maksimal 100 karakter" })
+    @IsNotEmpty() @IsString() @MaxLength(100)
     readonly shippingCity: string;
 
-    @IsNotEmpty({ message: "Kode pos tidak boleh kosong" })
-    @MaxLength(10, { message: "Kode pos maksimal 10 karakter" })
+    @IsNotEmpty() @IsString() @MaxLength(10)
     readonly shippingPostalCode: string;
+
+    @IsArray({ message: "Items harus berupa array" })
+    @ArrayMinSize(1, { message: "Minimal 1 produk" })
+    @ValidateNested({ each: true })
+    @Type(() => CreateOrderItemDto)
+    readonly items: CreateOrderItemDto[];
 }
