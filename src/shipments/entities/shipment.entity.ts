@@ -1,7 +1,7 @@
-import {Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn} from 'typeorm';
+import { Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn } from 'typeorm';
 import { ShipmentStatus } from '../../config/enum.js';
-import { Order } from '../../orders/entities/oders-entity.js';
-import type { Relation } from "typeorm";
+import { Orders } from '../../orders/entities/oders-entity.js';
+import type { Relation } from 'typeorm';
 
 @Entity({ name: 'shipments' })
 export class Shipment {
@@ -33,8 +33,7 @@ export class Shipment {
   deliveredAt: Date | null;
 
   // shipments (1) -> (1) orders
-  @OneToOne(() => Order, (order) => order.shipment, { onDelete: 'CASCADE' })
+  @OneToOne(() => Orders, { onDelete: 'CASCADE' })
   @JoinColumn({ name: 'order_id' })
-  order: Relation<Order>;
-
+  order: Relation<Orders>;
 }

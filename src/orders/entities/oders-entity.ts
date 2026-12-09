@@ -1,5 +1,5 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
-import { Customers } from "../../customers/entities/customers-entity.js";
+import { Customer } from "../../customers/entities/customer.entity.js";
 
 @Entity({ name: 'orders' })
 export class Orders {
@@ -39,7 +39,7 @@ export class Orders {
     @UpdateDateColumn({ name: 'updated_at' })
     updatedAt: Date;
 
-    @ManyToOne(() => Customers)
+    @ManyToOne(() => Customer)
     @JoinColumn({ name: 'customer_id' })
-    customer: Customers;
+    customer: Customer;
 }
