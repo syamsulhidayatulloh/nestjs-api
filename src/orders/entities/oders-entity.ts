@@ -1,9 +1,5 @@
 import { Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn } from "typeorm";
-<<<<<<< Updated upstream
 import { Customer } from "../../customers/entities/customer.entity.js";
-=======
-import { Customers } from "../../customers/entities/customers.entity.js";
->>>>>>> Stashed changes
 
 @Entity({ name: 'orders' })
 export class Orders {
@@ -11,7 +7,7 @@ export class Orders {
     id: string;
 
     @Column({ type: 'uuid' })
-    customer_id: string;   
+    customer_id: string;
 
     @Column({ name: 'order_number', type: 'varchar', length: 50 })
     orderNumber: string;
